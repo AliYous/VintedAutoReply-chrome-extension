@@ -122,6 +122,9 @@ chrome.storage.local.get(
   ["lastNotificationHandled", "messageContent", "deleteEachConvo"],
   async (items) => {
     try {
+      chrome.runtime.sendMessage({
+        msg: "sendingMessageTo",
+      });
       await sendMessageToAllFavers({
         lastNotificationHandled: items.lastNotificationHandled,
         messageContent: items.messageContent,

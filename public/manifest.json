@@ -16,6 +16,10 @@
     {
       "matches": ["*://*.vinted.fr/*"],
       "js": ["scripts/globals.js"]
+    },
+    {
+      "matches": ["*://*.vinted.fr/member/notifications"],
+      "js": ["scripts/injectNotificationContent.js"]
     }
   ]
 }
