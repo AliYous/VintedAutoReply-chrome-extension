@@ -8,7 +8,7 @@ const AuthModule = ({ whop, updateAuthStatus }) => {
   };
   return (
     <Button variant="contained" onClick={handleSignInClick} xs={5}>
-      Sign In
+      Se connecter
     </Button>
   );
 };

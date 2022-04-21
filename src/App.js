@@ -86,12 +86,12 @@ const InvalidLicenseRedirect = () => {
       className="invalid-license"
       justifyContent="center"
     >
-      <h1>Invalid License</h1>
+      <h1>Votre license n'est pas valide</h1>
       <p>
-        Your account is not link to an active license. Click the button below to
-        gain access!
+        Votre compte n'est pas/plus lié à une license valide. Cliquez sur gérer
+        mon abonnement pour renouveler votre license.
       </p>
-      <Button onClick={openPurchasePage}>Manage License</Button>
+      <Button onClick={openPurchasePage}>Gérer mon abonnement</Button>
     </Grid>
   );
 };
