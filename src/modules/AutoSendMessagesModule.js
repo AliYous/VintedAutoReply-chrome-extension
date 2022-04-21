@@ -1,11 +1,23 @@
 /* eslint-disable no-undef */
 import React, { useEffect, useState } from "react";
-import { Button, Grid, Switch, TextField, Typography } from "@mui/material";
+import {
+  Button,
+  Grid,
+  Switch,
+  TextField,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 
 const AutoSendMessagesModule = () => {
   const [messageContent, setMessageContent] = useState("");
   const [deleteEachConvo, setDeleteEachConvo] = useState(true);
   const [sendingMessages, setSendingMessages] = useState(false);
+
+  const sendBtnTooltipText =
+    "Votre message sera envoyé à tous les utilisateurs ayant ajouté un de vos produits en favoris sauf dans les cas suivants : \n" +
+    "- Le produit concerné est déjà réservé pour un autre utilisateur \n" +
+    "- La conversation liée à cette notif à déjà été lancée (l'utilisateur vous a déjà envoyé un message ou un message a déjà été envoyé par vintmate) \n";
 
   useEffect(
     () => {
@@ -103,18 +115,20 @@ const AutoSendMessagesModule = () => {
         alignContent="center"
         className="buttonRow"
       >
-        <Button
-          className="startSendButton"
-          variant="contained"
-          onClick={handleClick}
-          disabled={!messageContent && messageContent.length < 10}
-        >
-          {sendingMessages ? (
-            <span className="buttonText">Envoi en cours ...</span>
-          ) : (
-            <span className="buttonText">Commencer l'envoi</span>
-          )}
-        </Button>
+        <Tooltip title={sendBtnTooltipText}>
+          <Button
+            className="startSendButton"
+            variant="contained"
+            onClick={handleClick}
+            disabled={!messageContent && messageContent.length < 10}
+          >
+            {sendingMessages ? (
+              <span className="buttonText">Envoi en cours ...</span>
+            ) : (
+              <span className="buttonText">Commencer l'envoi</span>
+            )}
+          </Button>
+        </Tooltip>
       </Grid>
     </>
   );
